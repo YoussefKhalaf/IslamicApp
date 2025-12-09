@@ -14,7 +14,7 @@ class _SurahScreenState extends State<SurahScreen> {
   List<String> ayat = [];
 
   late SurahScreenArgs args;
-  
+
   @override
   Widget build(BuildContext context) {
     args = ModalRoute.of(context)!.settings.arguments as SurahScreenArgs;
@@ -52,13 +52,14 @@ class _SurahScreenState extends State<SurahScreen> {
                     color: AppTheme.primaryLight,
                   ),
                 )
-              : ListView.builder(
+              : ListView.separated(
                   itemBuilder: (context, index) => Text(
                     ayat[index],
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   itemCount: ayat.length,
+                  separatorBuilder: (index, context) => SizedBox(height: 12),
                 ),
         ),
       ),
