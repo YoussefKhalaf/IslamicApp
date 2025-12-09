@@ -130,7 +130,7 @@ class QuranTab extends StatelessWidget {
           Expanded(
             child: Container(
               alignment: Alignment.center,
-              child: ListView.builder(
+              child: ListView.separated(
                 itemBuilder: (context, index) => GestureDetector(
                   onTap: () {
                     Navigator.of(context).pushNamed(
@@ -148,6 +148,7 @@ class QuranTab extends StatelessWidget {
                   ),
                 ),
                 itemCount: suraNames.length,
+                separatorBuilder: (context, index) => SizedBox(height: 12),
               ),
             ),
           ),
