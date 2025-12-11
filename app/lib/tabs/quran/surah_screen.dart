@@ -1,7 +1,9 @@
 import 'package:app/app_theme.dart';
 import 'package:app/tabs/quran/quran_tab.dart';
+import 'package:app/tabs/settings/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 class SurahScreen extends StatefulWidget {
   static const String routename = "/suraScreen";
@@ -17,6 +19,7 @@ class _SurahScreenState extends State<SurahScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     args = ModalRoute.of(context)!.settings.arguments as SurahScreenArgs;
     if (ayat.isEmpty) {
       loadSurahFile();
@@ -24,7 +27,7 @@ class _SurahScreenState extends State<SurahScreen> {
     return Container(
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage("assets/images/default_bg.png"),
+          image: AssetImage(settingsProvider.backgroundImage),
           fit: BoxFit.fill,
         ),
       ),
@@ -54,7 +57,7 @@ class _SurahScreenState extends State<SurahScreen> {
                 )
               : ListView.separated(
                   itemBuilder: (context, index) => Text(
-                    ayat[index],
+                    "${index + 1}${ayat[index]}",
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),

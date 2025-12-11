@@ -2,15 +2,23 @@ import 'package:app/app_theme.dart';
 import 'package:app/home_screen.dart';
 import 'package:app/tabs/hadeth/hadeth_details_screen.dart';
 import 'package:app/tabs/quran/surah_screen.dart';
+import 'package:app/tabs/settings/settings_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(IslamicApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => SettingsProvider(),
+      child: IslamicApp(),
+    ),
+  );
 }
 
 class IslamicApp extends StatelessWidget {
   @override
-  Widget build(BuildContext build) {
+  Widget build(BuildContext context) {
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       routes: {
@@ -21,7 +29,7 @@ class IslamicApp extends StatelessWidget {
       initialRoute: HomeScreen.routname,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
+      themeMode: settingsProvider.themeMode,
     );
   }
 }

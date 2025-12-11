@@ -1,18 +1,21 @@
 import 'package:app/app_theme.dart';
 import 'package:app/tabs/hadeth/hadeth.dart';
+import 'package:app/tabs/settings/settings_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HadethDetailsScreen extends StatelessWidget {
   static const String routename = "/hadeth-details";
 
   @override
   Widget build(BuildContext context) {
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     Hadeth args = ModalRoute.of(context)!.settings.arguments as Hadeth;
 
     return Container(
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage("assets/images/default_bg.png"),
+          image: AssetImage(settingsProvider.backgroundImage),
           fit: BoxFit.fill,
         ),
       ),
@@ -30,7 +33,7 @@ class HadethDetailsScreen extends StatelessWidget {
             horizontal: MediaQuery.of(context).size.width * 0.07,
           ),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: settingsProvider.isDark ? AppTheme.black : AppTheme.white,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(20),
           ),
@@ -39,7 +42,7 @@ class HadethDetailsScreen extends StatelessWidget {
               : ListView.separated(
                   itemBuilder: (context, index) => Text(
                     args.content[index],
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   separatorBuilder: (context, index) => SizedBox(height: 12),
                   itemCount: args.content.length,

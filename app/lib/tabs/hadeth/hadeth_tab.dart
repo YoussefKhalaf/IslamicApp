@@ -27,7 +27,7 @@ class _HadethTabState extends State<HadethTab> {
                 ),
                 child: Text(
                   ahadeth[index].title,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: Theme.of(context).textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
               ),

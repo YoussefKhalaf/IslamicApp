@@ -14,8 +14,16 @@ class AppTheme {
     ),
     scaffoldBackgroundColor: Colors.transparent,
     textTheme: TextTheme(
-      headlineSmall: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-      titleMedium: TextStyle(fontSize: 25, fontWeight: FontWeight.w400),
+      headlineSmall: TextStyle(
+        fontSize: 30,
+        fontWeight: FontWeight.bold,
+        color: black,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 25,
+        fontWeight: FontWeight.w400,
+        color: black,
+      ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
@@ -24,5 +32,31 @@ class AppTheme {
       backgroundColor: primaryLight,
     ),
   );
-  static ThemeData darkTheme = ThemeData();
+  static ThemeData darkTheme = ThemeData(
+    appBarTheme: AppBarThemeData(
+      backgroundColor: Colors.transparent,
+      centerTitle: true,
+      foregroundColor: white,
+    ),
+    scaffoldBackgroundColor: Colors.transparent,
+    textTheme: TextTheme(
+      headlineSmall: TextStyle(
+        fontSize: 30,
+        fontWeight: FontWeight.bold,
+        color: white,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 25,
+        fontWeight: FontWeight.w400,
+        color: gold,
+      ),
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      type: BottomNavigationBarType.fixed,
+      selectedItemColor: gold,
+      unselectedItemColor: white,
+      backgroundColor: primaryDark,
+    ),
+    switchTheme: SwitchThemeData(thumbColor: WidgetStatePropertyAll(white)),
+  );
 }
